@@ -1,6 +1,6 @@
 # The Million-Row Accident: Debugging Hybrid Search with Python
 
-**PyCon DE 2027 · 30-minute Talk**
+**Technical overview · Python, information retrieval, and search observability**
 
 ## The real cost of “almost relevant” search
 
@@ -35,7 +35,7 @@ Reranking and filtering
 Ranked result + diagnostic trace
 ```
 
-The central debugging technique is to preserve evidence at every stage. A final list of documents is not enough: the audience should be able to inspect candidates, source rankings, normalized scores, fusion parameters, and the exact point where relevance disappeared.
+The central debugging technique is to preserve evidence at every stage. A final list of documents is not enough: developers should be able to inspect candidates, source rankings, normalized scores, fusion parameters, and the exact point where relevance disappeared.
 
 ## The million-row failure pattern
 
@@ -50,7 +50,7 @@ At small scale, a broken ranking rule is often easy to spot. At larger scale, fa
 - Index sharding produces inconsistent recall across repeated runs.
 - A metric improves while the important failure slice gets worse.
 
-The talk turns these symptoms into a reproducible debugging workflow instead of a collection of lucky tuning changes.
+This project turns these symptoms into a reproducible debugging workflow instead of a collection of lucky tuning changes.
 
 ## Diagnostic-first architecture
 
@@ -109,7 +109,7 @@ The implementation remains framework-aware rather than framework-dependent: the 
 7. Reproduce the failure in a minimal fixture.
 8. Add a regression test before tuning the system.
 
-The talk emphasizes that ranking quality is not only a model question. It is an information-flow and observability problem spanning data, indexes, code, configuration, and evaluation.
+Ranking quality is not only a model question. It is an information-flow and observability problem spanning data, indexes, code, configuration, and evaluation.
 
 ## What to measure
 
@@ -127,11 +127,3 @@ A benchmark is useful only when the data, configuration, code revision, and fail
 
 The demonstration uses public, appropriately licensed, or synthetic datasets. It does not depend on confidential search logs, private documents, proprietary ranking systems, or employer infrastructure. Any performance observations are reported with the exact data and configuration used.
 
-## Conference context
-
-- **Event:** PyCon DE 2027
-- **Session:** Talk
-- **Duration:** 30 minutes
-- **Track:** Data Pipelines, Storage & Architecture
-- **Topic:** Hybrid search, ranking, vector retrieval, observability, debugging, and Python
-- **Author:** Sumit Pandey ([`@sqrt676`](https://github.com/sqrt676))
